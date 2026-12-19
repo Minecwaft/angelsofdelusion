@@ -1,0 +1,8 @@
+export module madi_large;
+import madi;
+export namespace checks {
+[[=madi::Suite{"Large", "expression"}]] void large() {
+    if (std::getenv("MADI_TEST_LARGE"))
+        madi::EXPECT!(false && "@long_literal@");
+}
+}

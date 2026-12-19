@@ -1,0 +1,13 @@
+file(READ "${EXPECT_FILE}" expected)
+execute_process(COMMAND "${CMAKE_COMMAND}" --build "${BUILD}" --target "${TARGET}"
+  RESULT_VARIABLE result OUTPUT_VARIABLE out ERROR_VARIABLE err)
+string(APPEND out "${err}")
+string(FIND "${out}" "${expected}" at)
+string(FIND "${out}" "internal compiler error" ice)
+if(result EQUAL 0)
+  message(FATAL_ERROR "${TARGET} compiled; expected the diagnostic: ${expected}")
+elseif(NOT ice EQUAL -1)
+  message(FATAL_ERROR "${TARGET} crashed the compiler:\n${out}")
+elseif(at EQUAL -1)
+  message(FATAL_ERROR "${TARGET} failed without the expected diagnostic: ${expected}\n${out}")
+endif()

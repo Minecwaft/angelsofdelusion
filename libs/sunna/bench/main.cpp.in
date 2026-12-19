@@ -1,0 +1,8 @@
+import madi.bench;
+import sunna_bench.kernels;
+import sunna_bench.peer;
+import sunna_bench.loopback;
+import sunna_bench.rpc;
+import sunna_bench.session;
+
+consteval { madi::bench::build_runner({.commands = {{"--corrections", ^^sunna_bench::session::corrections},{"--footprint", ^^sunna_bench::session::footprint}}}); }

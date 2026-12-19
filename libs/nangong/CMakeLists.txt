@@ -1,0 +1,33 @@
+set(NANGONG_MODULES src/nangong.cppm src/native.cppm src/events.cppm src/raw_input.cppm src/display.cppm src/window.cppm src/display_modes.cppm
+  src/bindings.cppm src/precision.cppm)
+add_library(nangong STATIC)
+add_library(nangong::nangong ALIAS nangong)
+private_gcc_enable_modules(nangong PROFILE stack_profile)
+target_sources(nangong PUBLIC FILE_SET CXX_MODULES BASE_DIRS src FILES ${NANGONG_MODULES})
+target_compile_definitions(nangong PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+target_link_libraries(nangong PUBLIC private_gcc::std29 hoshino::hoshino PRIVATE user32 gdi32 imm32 hid dwmapi)
+stack_publish_effects(nangong)
+
+add_library(nangong_fixture STATIC EXCLUDE_FROM_ALL)
+private_gcc_enable_modules(nangong_fixture PROFILE stack_profile)
+target_sources(nangong_fixture PUBLIC FILE_SET CXX_MODULES FILES tests/network.cppm)
+target_link_libraries(nangong_fixture PUBLIC nangong::nangong sunna::sunna madi::alloc)
+set(nangong_suites tests/input.cppm)
+if(NANGONG_GAMEINPUT)
+  # Optional, so a separate module rather than a partition the primary interface must import.
+  find_package(gameinput CONFIG REQUIRED)
+  target_sources(nangong PUBLIC FILE_SET CXX_MODULES BASE_DIRS src FILES src/gameinput.cppm)
+  target_link_libraries(nangong PRIVATE Microsoft::GameInput)
+  list(APPEND nangong_suites tests/pads.cppm)
+endif()
+madi_add_test_runner(nangong_tests PREFIX "nangong." LABEL nangong MODULES ${nangong_suites})
+target_link_libraries(nangong_tests PRIVATE nangong_fixture)
+stack_add_rejections(nangong LINK nangong::nangong CASES tests/zero.cpp tests/collision.cpp)
+
+add_executable(nangong_bench EXCLUDE_FROM_ALL bench/runner.cpp)
+private_gcc_enable_modules(nangong_bench PROFILE stack_profile)
+target_link_libraries(nangong_bench PRIVATE nangong_fixture madi::bench)
+
+add_executable(nangong_experiments EXCLUDE_FROM_ALL bench/experiments.cpp)
+private_gcc_enable_modules(nangong_experiments PROFILE stack_profile)
+target_link_libraries(nangong_experiments PRIVATE nangong::nangong madi::bench madi::alloc)

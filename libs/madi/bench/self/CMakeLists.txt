@@ -1,0 +1,7 @@
+set(MADI_BENCH_BENCH_MODULES work.cppm system.cppm)
+set(MADI_BENCH_BENCH_SOURCES main.cpp native.cpp)
+add_executable(madi_bench_self ${MADI_BENCH_BENCH_SOURCES})
+private_gcc_enable_modules(madi_bench_self PROFILE stack_profile)
+target_sources(madi_bench_self PRIVATE FILE_SET CXX_MODULES FILES ${MADI_BENCH_BENCH_MODULES})
+target_link_libraries(madi_bench_self PRIVATE madi::bench)
+target_compile_definitions(madi_bench_self PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)

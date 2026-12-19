@@ -1,0 +1,56 @@
+# Build trees and package caches
+/build/
+/dist/
+**/build/
+**/out/
+**/vcpkg_installed/
+**/gcm.cache/
+*.gcm
+*.o
+CMakeUserPresets.json
+**/.vs/
+
+# Local development instructions and compiler notes
+AGENTS.md
+/GCC17_PRIVATE_FORK.md
+/compiler-bug-reproducers/
+
+# Local material that never enters history
+/.local/
+**/rom/
+*.aod
+*.aod.*.tmp
+/games/mojo/saves/
+**/bench/results/
+**/bench/*.csv
+**/bench/*.tsv
+**/bench/*.jsonl
+**/bench/_deps/
+*.log
+
+# IDA databases and their sidecar files
+*.idb
+*.i64
+*.id0
+*.id1
+*.id2
+*.id3
+*.nam
+*.til
+
+# Emulator savestates and recordings
+*.p2s
+*.p2m
+*.p2m2
+*.savestate
+*.recording
+*.rec
+
+# Windows performance captures
+*.etl
+*.etl.*
+
+# Local source bundle tools (untracked)
+/bundle.bat
+/cmake/sources.ps1
+/cmake/test-sources.ps1

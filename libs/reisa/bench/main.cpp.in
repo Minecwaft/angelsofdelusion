@@ -1,0 +1,14 @@
+import madi.bench;
+import reisa_bench.entities;
+import reisa_bench.iteration;
+import reisa_bench.churn;
+import reisa_bench.scaling;
+import reisa_bench.events;
+import reisa_bench.hierarchy;
+import reisa_bench.parallel;
+import reisa_bench.snapshot;
+import reisa_bench.dynamic;
+@REISA_REPLICATION_IMPORT@
+import reisa_bench.suite;
+
+consteval { madi::bench::build_runner({.commands = {{"--footprint", ^^reisa_bench::scaling::footprint}@REISA_REPLICATION_COMMAND@}}); }

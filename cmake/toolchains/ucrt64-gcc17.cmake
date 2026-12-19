@@ -1,0 +1,32 @@
+set(CMAKE_SYSTEM_NAME Windows)
+set(CMAKE_SYSTEM_PROCESSOR x86_64)
+set(CMAKE_C_COMPILER "C:/msys64/ucrt64/bin/gcc.exe" CACHE FILEPATH "MSYS2 UCRT64 GCC C compiler")
+set(CMAKE_CXX_COMPILER "C:/msys64/ucrt64/bin/g++.exe" CACHE FILEPATH "MSYS2 UCRT64 GCC C++ compiler")
+set(CMAKE_RC_COMPILER "C:/msys64/ucrt64/bin/windres.exe" CACHE FILEPATH "MSYS2 UCRT64 resource compiler")
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+
+list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES
+    VCPKG_CRT_LINKAGE VCPKG_TARGET_ARCHITECTURE
+    VCPKG_C_FLAGS VCPKG_CXX_FLAGS
+    VCPKG_C_FLAGS_DEBUG VCPKG_CXX_FLAGS_DEBUG
+    VCPKG_C_FLAGS_RELEASE VCPKG_CXX_FLAGS_RELEASE
+    VCPKG_LINKER_FLAGS VCPKG_LINKER_FLAGS_DEBUG VCPKG_LINKER_FLAGS_RELEASE)
+
+foreach(_lang IN ITEMS C CXX)
+    set(_flags "VCPKG_${_lang}_FLAGS")
+    set(_debug_flags "VCPKG_${_lang}_FLAGS_DEBUG")
+    set(_release_flags "VCPKG_${_lang}_FLAGS_RELEASE")
+    string(APPEND CMAKE_${_lang}_FLAGS_INIT " ${${_flags}} ")
+    string(APPEND CMAKE_${_lang}_FLAGS_DEBUG_INIT " ${${_debug_flags}} ")
+    string(APPEND CMAKE_${_lang}_FLAGS_RELEASE_INIT " ${${_release_flags}} ")
+endforeach()
+
+foreach(_link_kind IN ITEMS MODULE SHARED EXE)
+    string(APPEND CMAKE_${_link_kind}_LINKER_FLAGS_INIT " ${VCPKG_LINKER_FLAGS} ")
+    if(VCPKG_CRT_LINKAGE STREQUAL "static")
+        string(APPEND CMAKE_${_link_kind}_LINKER_FLAGS_INIT " -static ")
+    endif()
+    string(APPEND CMAKE_${_link_kind}_LINKER_FLAGS_DEBUG_INIT " ${VCPKG_LINKER_FLAGS_DEBUG} ")
+    string(APPEND CMAKE_${_link_kind}_LINKER_FLAGS_RELEASE_INIT " ${VCPKG_LINKER_FLAGS_RELEASE} ")
+endforeach()

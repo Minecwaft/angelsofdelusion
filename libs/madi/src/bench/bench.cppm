@@ -1,0 +1,10 @@
+export module madi.bench;
+export import std;
+export import :api;
+export import :clock;
+export import :stats;
+export import :measure;
+export import :counters;
+export import :report;
+export import :discover;
+export import :compare;
