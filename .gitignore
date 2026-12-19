@@ -3,6 +3,7 @@
 /dist/
 **/build/
 **/out/
+**/ida/
 **/vcpkg_installed/
 **/gcm.cache/
 *.gcm
